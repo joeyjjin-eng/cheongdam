@@ -1,3 +1,10 @@
 # 저장소 밖에 두는 작업 자료
 3b/
 *.pdf
+
+# v2 외 시안은 로컬에만 보관
+index.html
+index_responsive.html
+index_responsive_v3.html
+index_responsive_v4.html
+index_responsive_v5.html
