@@ -178,41 +178,82 @@ input,button,textarea{font-family:inherit}
         <button onClick="{{ goCatAll }}" style="border:0;background:none;font-size:clamp(12px,3.33vw,13px);color:{{ t.sub }};cursor:pointer">전체보기 ›</button>
       </div>
       <sc-if value="{{ isLarge }}" hint-placeholder-val="{{ false }}">
-        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px">
-          <sc-for list="{{ catIcons }}" as="c" hint-placeholder-count="6">
-            <button onClick="{{ c.onClick }}" style="border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer">
-              <div style="width:64px;height:64px;border-radius:20px;background:{{ t.surf }};display:flex;align-items:center;justify-content:center">
-                <span style="font-family:'Material Symbols Rounded';font-size:clamp(27px,8.72vw,34px);line-height:1;color:{{ t.main }};font-variation-settings:'FILL' 1,'wght' 500;font-feature-settings:'liga';-webkit-font-smoothing:antialiased">{{ c.icon }}</span>
-              </div>
-              <span style="font-size:clamp(13px,3.85vw,15px);font-weight:700;color:{{ t.title }};letter-spacing:0;line-height:1.4;text-align:center;white-space:nowrap">{{ c.label }}</span>
-            </button>
-          </sc-for>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px">
+            <sc-for list="{{ catIcons }}" as="c" hint-placeholder-count="6">
+              <button onClick="{{ c.onClick }}" style="border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer">
+                <div style="width:64px;height:64px;border-radius:20px;background:{{ t.surf }};display:flex;align-items:center;justify-content:center">
+                  <span style="font-family:'Material Symbols Rounded';font-size:clamp(27px,8.72vw,34px);line-height:1;color:{{ t.main }};font-variation-settings:'FILL' 1,'wght' 500;font-feature-settings:'liga';-webkit-font-smoothing:antialiased">{{ c.icon }}</span>
+                </div>
+                <span style="font-size:clamp(13px,3.85vw,15px);font-weight:700;color:{{ t.title }};letter-spacing:0;line-height:1.4;text-align:center;white-space:nowrap">{{ c.label }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="height:1px;background:{{ t.divider }}"></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px">
+            <sc-for list="{{ catIconsMove }}" as="c" hint-placeholder-count="2">
+              <button onClick="{{ c.onClick }}" style="border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer">
+                <div style="width:64px;height:64px;border-radius:20px;background:{{ t.surf }};display:flex;align-items:center;justify-content:center">
+                  <span style="font-family:'Material Symbols Rounded';font-size:clamp(27px,8.72vw,34px);line-height:1;color:{{ t.main }};font-variation-settings:'FILL' 1,'wght' 500;font-feature-settings:'liga';-webkit-font-smoothing:antialiased">{{ c.icon }}</span>
+                </div>
+                <span style="font-size:clamp(13px,3.85vw,15px);font-weight:700;color:{{ t.title }};letter-spacing:0;line-height:1.4;text-align:center;white-space:nowrap">{{ c.label }}</span>
+              </button>
+            </sc-for>
+          </div>
         </div>
       </sc-if>
       <sc-if value="{{ isOStd }}" hint-placeholder-val="{{ true }}">
-        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px">
-          <sc-for list="{{ catTiles }}" as="c" hint-placeholder-count="6">
-            <button onClick="{{ c.onClick }}" style="border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer">
-              <div style="width:100%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:{{ t.surf }};border:2px solid {{ t.surf }}">
-                <img src="{{ c.img }}" onError="{{ imgErr }}" style="width:100%;height:100%;object-fit:cover;display:block">
-              </div>
-              <span style="font-size:clamp(12px,3.33vw,13px);font-weight:700;color:{{ t.title }};white-space:nowrap;letter-spacing:0">{{ c.label }}</span>
-            </button>
-          </sc-for>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px">
+            <sc-for list="{{ catTiles }}" as="c" hint-placeholder-count="6">
+              <button onClick="{{ c.onClick }}" style="border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer">
+                <div style="width:100%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:{{ t.surf }};border:2px solid {{ t.surf }}">
+                  <img src="{{ c.img }}" onError="{{ imgErr }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                </div>
+                <span style="font-size:clamp(12px,3.33vw,13px);font-weight:700;color:{{ t.title }};white-space:nowrap;letter-spacing:0">{{ c.label }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="height:1px;background:{{ t.divider }}"></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px">
+            <sc-for list="{{ catTilesMove }}" as="c" hint-placeholder-count="2">
+              <button onClick="{{ c.onClick }}" style="border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer">
+                <div style="width:100%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:{{ t.surf }};border:2px solid {{ t.surf }}">
+                  <img src="{{ c.img }}" onError="{{ imgErr }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                </div>
+                <span style="font-size:clamp(12px,3.33vw,13px);font-weight:700;color:{{ t.title }};white-space:nowrap;letter-spacing:0">{{ c.label }}</span>
+              </button>
+            </sc-for>
+          </div>
         </div>
       </sc-if>
       <sc-if value="{{ isBStd }}" hint-placeholder-val="{{ false }}">
-        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-          <sc-for list="{{ catTiles }}" as="c" hint-placeholder-count="6">
-            <button onClick="{{ c.onClick }}" style="position:relative;height:96px;border:0;padding:0;border-radius:14px;overflow:hidden;background:{{ t.surf }};cursor:pointer;text-align:left">
-              <img src="{{ c.img }}" onError="{{ imgErr }}" style="width:100%;height:100%;object-fit:cover;display:block">
-              <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,20,48,0.78) 0%,rgba(8,20,48,0.1) 75%)"></div>
-              <div style="position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:6px">
-                <span style="font-size:clamp(12px,3.85vw,15px);font-weight:700;color:#fff;letter-spacing:0;line-height:1.4">{{ c.label }}</span>
-                <span style="flex:none;font-size:clamp(12px,3.33vw,13px);font-weight:500;color:#fff">{{ c.count }}곳</span>
-              </div>
-            </button>
-          </sc-for>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+            <sc-for list="{{ catTiles }}" as="c" hint-placeholder-count="6">
+              <button onClick="{{ c.onClick }}" style="position:relative;height:96px;border:0;padding:0;border-radius:14px;overflow:hidden;background:{{ t.surf }};cursor:pointer;text-align:left">
+                <img src="{{ c.img }}" onError="{{ imgErr }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,20,48,0.78) 0%,rgba(8,20,48,0.1) 75%)"></div>
+                <div style="position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:6px">
+                  <span style="font-size:clamp(12px,3.85vw,15px);font-weight:700;color:#fff;letter-spacing:0;line-height:1.4">{{ c.label }}</span>
+                  <span style="flex:none;font-size:clamp(12px,3.33vw,13px);font-weight:500;color:#fff">{{ c.count }}곳</span>
+                </div>
+              </button>
+            </sc-for>
+          </div>
+          <div style="height:1px;background:{{ t.divider }}"></div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+            <sc-for list="{{ catTilesMove }}" as="c" hint-placeholder-count="2">
+              <button onClick="{{ c.onClick }}" style="position:relative;height:96px;border:0;padding:0;border-radius:14px;overflow:hidden;background:{{ t.surf }};cursor:pointer;text-align:left">
+                <img src="{{ c.img }}" onError="{{ imgErr }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,20,48,0.78) 0%,rgba(8,20,48,0.1) 75%)"></div>
+                <div style="position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:6px">
+                  <span style="font-size:clamp(12px,3.85vw,15px);font-weight:700;color:#fff;letter-spacing:0;line-height:1.4">{{ c.label }}</span>
+                  <span style="flex:none;font-size:clamp(12px,3.33vw,13px);font-weight:500;color:#fff">{{ c.count }}곳</span>
+                </div>
+              </button>
+            </sc-for>
+          </div>
         </div>
       </sc-if>
     </div>
@@ -701,7 +742,8 @@ const IMG = {
   house:35419428, bright:10847196, vacuum:4846459
 };
 const POOL = ['kitchen','bath','living','room','bright','interior','modern','spray','mop','vacuum'];
-const CATS = [['입주청소','apt'],['이사청소','clean'],['줄눈','tile'],['탄성코트','modern'],['소파·매트리스·에어컨','sofa'],['이사업체','house']];
+const CATS = [['입주청소','apt'],['이사청소','clean'],['줄눈','tile'],['탄성코트','modern'],['소파·매트리스·에어컨','sofa'],['아파트·상가 이사','house'],['원룸·소형이사','house']];
+const CAT_MAIN=5; // 앞 5개는 청소·시공, 나머지는 구분선 아래 이사 카테고리
 const SIDO = [['전국',[]],
   ['서울시',['강남구','강동구','강북구','강서구','관악구','광진구','구로구','금천구','노원구','도봉구','동대문구','동작구','마포구','서대문구','서초구','성동구','성북구','송파구','양천구','영등포구','용산구','은평구','종로구','중구','중랑구']],
   ['부산시',['강서구','금정구','기장군','남구','동구','동래구','부산진구','북구','사상구','사하구','서구','수영구','연제구','영도구','중구','해운대구']],
@@ -736,7 +778,8 @@ const PEXELS_PHOTOS={
   '청소':[8146330,3935327,35419410,35419413,35419406,35493901,35419428,10847196,35419418,19924546,37357034,35430100,20771872,7031622,35493888,3284980,18132311,20822566,19837082,7027842,21175828,3958956,7216016,6835181,30395628,8744792,12148640]
 };
 Object.keys(PEXELS_PHOTOS).forEach(cat=>PH[cat].push(...PEXELS_PHOTOS[cat]));
-const PAID={'입주청소':4,'이사청소':2,'줄눈':3,'탄성코트':1,'소파·매트리스·에어컨':2,'이사업체':5};
+PH['아파트·상가 이사']=PH['원룸·소형이사']=PH['이사업체'];
+const PAID={'입주청소':4,'이사청소':2,'줄눈':3,'탄성코트':1,'소파·매트리스·에어컨':2,'아파트·상가 이사':3,'원룸·소형이사':2};
 const CI={};
 const ph=(c,i)=>{const a=PH[c]||PH['청소'];return a[i%a.length];};
 const mk = (kind,i,o) => ({kind, key:kind+i, id:i, likes:30+(i*41)%170, hours: i%2?'매일 08:00 – 20:00':'월–토 09:00 – 19:00',
@@ -763,9 +806,9 @@ const BUILD = [
   ['해운대 클린하우스','부산 해운대구','부산시','','입주청소',4.8,140,'room'],
   ['더깨끗 이사청소','경기 성남시 분당구','경기도','성남시','이사청소',4.8,241,'clean'],
   ['깔끔대장','대구 수성구','대구시','','이사청소',4.7,112,'kitchen'],
-  ['바로이사 익스프레스','서울 성동구','서울시','','이사업체',4.6,174,'house'],
-  ['든든이사','경기 고양시 일산동구','경기도','고양시','이사업체',4.7,96,'living'],
-  ['바른손 이사','인천 남동구','인천시','','이사업체',4.5,88,'interior'],
+  ['바로이사 익스프레스','서울 성동구','서울시','','아파트·상가 이사',4.6,174,'house'],
+  ['든든이사','경기 고양시 일산동구','경기도','고양시','아파트·상가 이사',4.7,96,'living'],
+  ['바른손 이사','인천 남동구','인천시','','원룸·소형이사',4.5,88,'interior'],
   ['줄눈공방','서울 강서구','서울시','','줄눈',4.9,203,'tile'],
   ['타일앤줄눈','경기 용인시 수지구','경기도','용인시','줄눈',4.8,77,'bath'],
   ['맑음케어','서울 송파구','서울시','','소파·매트리스·에어컨',4.7,156,'sofa'],
@@ -796,10 +839,10 @@ const BUILD = [
   ['에어컨클린 대전','대전 서구','대전시','','소파·매트리스·에어컨',4.6,77,'spray'],
   ['스팀홈케어','경기 남양주시','경기도','남양주시','소파·매트리스·에어컨',4.7,59,'sofa'],
   ['구미 리프레시','경북 구미시','경상북도','구미시','소파·매트리스·에어컨',4.5,33,'vacuum'],
-  ['안심포장이사','부산 부산진구','부산시','','이사업체',4.7,143,'house'],
-  ['스마트무브','경기 평택시','경기도','평택시','이사업체',4.5,67,'apt'],
-  ['광주 믿음이사','광주 북구','광주시','','이사업체',4.6,82,'living'],
-  ['강릉 이사모아','강원 강릉시','강원도','강릉시','이사업체',4.8,38,'interior']
+  ['안심포장이사','부산 부산진구','부산시','','아파트·상가 이사',4.7,143,'house'],
+  ['스마트무브','경기 평택시','경기도','평택시','아파트·상가 이사',4.5,67,'apt'],
+  ['광주 믿음이사','광주 북구','광주시','','원룸·소형이사',4.6,82,'living'],
+  ['강릉 이사모아','강원 강릉시','강원도','강릉시','원룸·소형이사',4.8,38,'interior']
 ].map((r,i)=>mk('build',i,{pi:(CI[r[4]]=(CI[r[4]]||0)+1)-1+(r[4]==='이사청소'?9:0),phCat:r[4],paid:(CI[r[4]]-1)<(PAID[r[4]]||2),name:r[0],area:r[1],dist:bdist(r[2],i),sido:r[2],si:r[3],cat:r[4],tags:[r[4]],rating:r[5],reviews:r[6],ph:r[7],years:`${3+(i*3)%9}년`,
   talk:i%3!==1,kakao:i%4!==2,phone:`0507-1${(300+i*37)%1000}-${String(1000+i*613).slice(-4)}`}));
 // 헤더 위치 버튼 드롭다운 — 현재 도시의 구·군 목록
@@ -840,7 +883,8 @@ const SAMPLE_PHOTOS_BY_CAT={
   줄눈:SAMPLE_TILE_PHOTOS,
   탄성코트:SAMPLE_WALL_PHOTOS,
   '소파·매트리스·에어컨':SAMPLE_SOFA_PHOTOS,
-  이사업체:SAMPLE_BOX_PHOTOS
+  '아파트·상가 이사':SAMPLE_BOX_PHOTOS,
+  '원룸·소형이사':SAMPLE_BOX_PHOTOS
 };
 CATS.forEach(([cat])=>{
   BUILD.filter(business=>business.cat===cat).forEach((business,categoryIndex)=>{
@@ -1011,13 +1055,15 @@ class Component extends DCLogic {
       }, headLine:s.scrolled?('1px solid '+t.divider):'1px solid transparent',
       isLarge:this.props.layout==='large', isColorHead:this.headMode(theme)==='color', isWhiteHead:false, isOHead:this.headMode(theme)==='white', bannerFull:this.headMode(theme)==='white'&&this.props.layout==='large', bannerBoxed:this.headMode(theme)==='white'&&this.props.layout!=='large', notOHead:this.headMode(theme)!=='white', notLarge:this.props.layout!=='large',
       isOStd:this.props.layout!=='large', notOStd:this.props.layout==='large', isBStd:false,
-      catIcons:CATS.map(([l,k])=>({label:l,icon:({'입주청소':'home','이사청소':'mop','이사업체':'local_shipping','줄눈':'grid_on','소파·매트리스·에어컨':'weekend','탄성코트':'format_paint'})[l],img:U(IMG[k]),onClick:()=>this.nav({screen:'list',list:'cat',cat:l})})),
+      catIcons:CATS.slice(0,CAT_MAIN).map(([l,k])=>({label:l,icon:({'입주청소':'home','이사청소':'mop','아파트·상가 이사':'apartment','원룸·소형이사':'local_shipping','줄눈':'grid_on','소파·매트리스·에어컨':'weekend','탄성코트':'format_paint'})[l],img:U(IMG[k]),onClick:()=>this.nav({screen:'list',list:'cat',cat:l})})),
+      catIconsMove:CATS.slice(CAT_MAIN).map(([l,k])=>({label:l,icon:({'입주청소':'home','이사청소':'mop','아파트·상가 이사':'apartment','원룸·소형이사':'local_shipping','줄눈':'grid_on','소파·매트리스·에어컨':'weekend','탄성코트':'format_paint'})[l],img:U(IMG[k]),onClick:()=>this.nav({screen:'list',list:'cat',cat:l})})),
       imgErr:e=>{e.currentTarget.style.visibility='hidden';},
       isHome:s.screen==='home', isList:s.screen==='list', isDetail:s.screen==='detail', showTabs:s.screen!=='detail',
       bannerImg:'./assets/2148104609.jpg',
       query:s.query, onQuery:e=>this.setState({query:e.target.value}),
       onQueryKey:e=>{if(e.key==='Enter')this.doSearch();}, doSearch:()=>this.doSearch(),
-      catTiles:CATS.map(([l,k])=>({label:l,img:U(IMG[k]),count:BUILD.filter(b=>b.cat===l).length,onClick:()=>this.nav({screen:'list',list:'cat',cat:l})})),
+      catTiles:CATS.slice(0,CAT_MAIN).map(([l,k])=>({label:l,img:U(IMG[k]),count:BUILD.filter(b=>b.cat===l).length,onClick:()=>this.nav({screen:'list',list:'cat',cat:l})})),
+      catTilesMove:CATS.slice(CAT_MAIN).map(([l,k])=>({label:l,img:U(IMG[k]),count:BUILD.filter(b=>b.cat===l).length,onClick:()=>this.nav({screen:'list',list:'cat',cat:l})})),
       goCatAll:()=>this.nav({screen:'list',list:'cat'}),
       nearTop:(()=>{const history=[];return homeNearAll.slice(0,homeNearLimit).map(b=>this.row(b,this.uniquePhoto(b,history)));})(),
       hasHomeNearMore:homeNearLimit<Math.min(50,homeNearAll.length),
