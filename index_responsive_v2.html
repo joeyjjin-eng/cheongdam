@@ -256,6 +256,10 @@ input,button,textarea{font-family:inherit}
           </div>
         </div>
       </sc-if>
+      <div style="display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid {{ t.line }};background:{{ t.soft }};color:{{ t.deep }};font-weight:600;font-size:clamp(12px,3.33vw,13px);line-height:1.5">
+        <span style="flex:none;margin-top:1px;font-family:'Material Symbols Rounded';font-size:clamp(15px,4.36vw,17px);line-height:1;font-variation-settings:'FILL' 0,'wght' 500;font-feature-settings:'liga'">info</span>
+        <span>거주·부분·상가청소도 <button onClick="{{ goCatIpju }}" style="border:0;background:none;padding:0;font:inherit;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">입주청소</button>·<button onClick="{{ goCatIsa }}" style="border:0;background:none;padding:0;font:inherit;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer">이사청소</button> 카테고리에서 문의해 주시면 됩니다.</span>
+      </div>
     </div>
 
     <div style="height:10px;background:{{ t.surf }};margin-top:26px"></div>
@@ -1064,7 +1068,7 @@ class Component extends DCLogic {
       onQueryKey:e=>{if(e.key==='Enter')this.doSearch();}, doSearch:()=>this.doSearch(),
       catTiles:CATS.slice(0,CAT_MAIN).map(([l,k])=>({label:l,img:U(IMG[k]),count:BUILD.filter(b=>b.cat===l).length,onClick:()=>this.nav({screen:'list',list:'cat',cat:l})})),
       catTilesMove:CATS.slice(CAT_MAIN).map(([l,k])=>({label:l,img:U(IMG[k]),count:BUILD.filter(b=>b.cat===l).length,onClick:()=>this.nav({screen:'list',list:'cat',cat:l})})),
-      goCatAll:()=>this.nav({screen:'list',list:'cat'}),
+      goCatAll:()=>this.nav({screen:'list',list:'cat'}), goCatIpju:()=>this.nav({screen:'list',list:'cat',cat:'입주청소'}), goCatIsa:()=>this.nav({screen:'list',list:'cat',cat:'이사청소'}),
       nearTop:(()=>{const history=[];return homeNearAll.slice(0,homeNearLimit).map(b=>this.row(b,this.uniquePhoto(b,history)));})(),
       hasHomeNearMore:homeNearLimit<Math.min(50,homeNearAll.length),
       onHomeNearMore:()=>this.setState(s=>({homeNearLimit:Math.min(50,s.homeNearLimit+10)})),
